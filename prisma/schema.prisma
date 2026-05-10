@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Movie {
+  id           String   @id @default(cuid())
+  title        String
+  description  String
+  genres       String   // Comma-separated or JSON string for SQLite
+  thumbnail    String
+  trailer_link String?
+  embed_link   String?
+  imdb_id      String?  @unique
+  tmdb_id      String?  @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
